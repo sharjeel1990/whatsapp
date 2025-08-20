@@ -1,0 +1,70 @@
+
+{
+  "name": "messages",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["messageId", "senderId", "recipientId", "content", "timestamp", "status"],
+        "properties": {
+          "messageId": {
+            "bsonType": "string",
+            "description": "Unique message identifier"
+          },
+          "senderId": {
+            "bsonType": "string",
+            "description": "Message sender user ID"
+          },
+          "recipientId": {
+            "bsonType": "string",
+            "description": "Message recipient user ID"
+          },
+          "chatId": {
+            "bsonType": "string",
+            "description": "Chat conversation identifier"
+          },
+          "content": {
+            "bsonType": "string",
+            "description": "Message text content"
+          },
+          "messageType": {
+            "bsonType": "string",
+            "enum": ["text", "image", "file", "system"],
+            "description": "Type of message"
+          },
+          "timestamp": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Message sent timestamp"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": ["sent", "delivered", "read"],
+            "description": "Message delivery status"
+          },
+          "isGroupMessage": {
+            "bsonType": "bool",
+            "description": "Whether this is a group message"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "Creator of the message"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "ISO 8601 datetime string (UTC): YYYY-MM-DDTHH:mm:ss.sssZ"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "ISO 8601 datetime string (UTC): YYYY-MM-DDTHH:mm:ss.sssZ"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

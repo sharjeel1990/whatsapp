@@ -1,0 +1,64 @@
+
+{
+  "name": "chats",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["chatId", "participants", "chatType", "createdAt"],
+        "properties": {
+          "chatId": {
+            "bsonType": "string",
+            "description": "Unique chat identifier"
+          },
+          "participants": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "string"
+            },
+            "description": "Array of participant user IDs"
+          },
+          "chatType": {
+            "bsonType": "string",
+            "enum": ["private", "group"],
+            "description": "Type of chat conversation"
+          },
+          "chatName": {
+            "bsonType": "string",
+            "description": "Chat display name (for groups)"
+          },
+          "lastMessage": {
+            "bsonType": "string",
+            "description": "Last message content"
+          },
+          "lastMessageTime": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Last message timestamp"
+          },
+          "isActive": {
+            "bsonType": "bool",
+            "description": "Whether chat is active"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "Creator of the chat"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "ISO 8601 datetime string (UTC): YYYY-MM-DDTHH:mm:ss.sssZ"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "ISO 8601 datetime string (UTC): YYYY-MM-DDTHH:mm:ss.sssZ"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

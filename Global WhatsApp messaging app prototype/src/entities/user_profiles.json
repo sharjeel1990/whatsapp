@@ -1,0 +1,70 @@
+
+{
+  "name": "user_profiles",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["user_id", "displayName", "createdAt"],
+        "properties": {
+          "user_id": {
+            "bsonType": "string",
+            "description": "User ID linked to platform user system"
+          },
+          "displayName": {
+            "bsonType": "string",
+            "description": "User display name"
+          },
+          "avatar": {
+            "bsonType": "string",
+            "description": "User avatar URL"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": ["online", "offline", "away", "busy"],
+            "description": "User online status"
+          },
+          "statusMessage": {
+            "bsonType": "string",
+            "maxLength": 200,
+            "description": "User status message"
+          },
+          "phoneNumber": {
+            "bsonType": "string",
+            "description": "User phone number"
+          },
+          "country": {
+            "bsonType": "string",
+            "description": "User country"
+          },
+          "lastSeen": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Last seen timestamp"
+          },
+          "isOnline": {
+            "bsonType": "bool",
+            "description": "Current online status"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "Creator of the profile"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "ISO 8601 datetime string (UTC): YYYY-MM-DDTHH:mm:ss.sssZ"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "ISO 8601 datetime string (UTC): YYYY-MM-DDTHH:mm:ss.sssZ"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}
